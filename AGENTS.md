@@ -21,6 +21,10 @@ Consult these guides before working on related tasks:
 - [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
 - [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
 
+## 设计规范（DESIGN.md）
+
+涉及页面设计、视觉样式、布局、组件、交互与动效的任务，开始前必须阅读根目录 [`DESIGN.md`](./DESIGN.md)：它定义视觉方向、色彩、字体、网格、组件与动效约束，并区分已实现规则与未来目标。样式的技术实现边界见下方 Tailwind CSS 使用规范；全局视觉变更需同步更新 `DESIGN.md`。
+
 ## Tailwind CSS 使用规范
 
 本项目已通过 `@tailwindcss/vite` 集成 Tailwind CSS v4。入口与设计 token 集中在 `src/styles/global.css`（`@import "tailwindcss"` 与 `@theme { --color-paper / --color-ink / --color-signal-red / --color-signal-blue / --color-signal-yellow }`）。以下规范约束 Tailwind 在本项目中的使用边界。

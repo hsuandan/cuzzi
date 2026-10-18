@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 interface Props { title: string; description?: string; }
-const { title, description = 'pj2 — a personal site still finding its shape.' } = Astro.props;
+const { title, description = 'cuzzi — a personal site still finding its shape.' } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -12,5 +12,8 @@ const { title, description = 'pj2 — a personal site still finding its shape.' 
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<title>{title}</title>
 	</head>
-	<body><slot /></body>
+	<body>
+		<a class="skip-link" href="#main">Skip to content</a>
+		<slot />
+	</body>
 </html>

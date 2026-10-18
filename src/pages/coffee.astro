@@ -1,0 +1,1133 @@
+---
+/**
+ * 云岭庄园 CLOUDRIDGE ESTATE — 咖啡庄园品牌首页（独立演示页）
+ *
+ * DESIGN.md §11 局部例外：本页为独立品牌视觉（暖棕 + 衬线 + 柔和投影），
+ * 不接入 cuzzi 的 @theme token、masthead / site-footer 与 Arial 体系；
+ * 不引入外部字体与依赖，样式全部页内维护，类名以 `.ck-` 前缀命名空间隔离。
+ * 配图为 AI 生成示意（public/coffee/）。2026-10-18 与 hsuandan 确认后落地。
+ */
+const beans = [
+  {
+    id: "geisha",
+    lot: "纳米批次 · NANO-LOT",
+    lotKind: "nano",
+    score: "91.2",
+    name: "云岭瑰夏",
+    en: "GEISHA · ANAEROBIC NATURAL",
+    rows: [
+      ["庄园", "云岭一号地 · 潞江坝"],
+      ["处理", "厌氧日晒 · 72 小时"],
+      ["品种", "瑰夏 Geisha"],
+      ["海拔", "1,720m"],
+    ],
+    tags: ["茉莉", "蜜桃", "佛手柑"],
+    price: "¥398",
+    note: "本季限量 120 组",
+  },
+  {
+    id: "honey",
+    lot: "微批次 · MICRO-LOT",
+    lotKind: "micro",
+    score: "88.0",
+    name: "红蜜 · 卡杜拉",
+    en: "RED HONEY · CATURRA",
+    rows: [
+      ["庄园", "云岭三号地 · 潞江坝"],
+      ["处理", "红蜜处理 · 晾晒 18 天"],
+      ["品种", "卡杜拉 Caturra"],
+      ["海拔", "1,580m"],
+    ],
+    tags: ["红糖", "杏干", "核果"],
+    price: "¥188",
+    note: "当季主力批次",
+  },
+  {
+    id: "washed",
+    lot: "微批次 · MICRO-LOT",
+    lotKind: "micro",
+    score: "86.5",
+    name: "晨露 · 波邦",
+    en: "WASHED · BOURBON",
+    rows: [
+      ["庄园", "云岭五号地 · 潞江坝"],
+      ["处理", "水洗 · 遮荫慢干"],
+      ["品种", "波邦 Bourbon"],
+      ["海拔", "1,480m"],
+    ],
+    tags: ["焦糖", "橘皮", "杏仁"],
+    price: "¥148",
+    note: "日常口粮之选",
+  },
+];
+
+const steps = [
+  {
+    no: "01",
+    name: "种植",
+    text: "遮荫林下种植，保留本土乔木与地被，让土地按自己的节奏休息。",
+    icon: "sprout",
+  },
+  {
+    no: "02",
+    name: "采摘",
+    text: "只取全红果，三轮手选，上午采摘、当日进厂。",
+    icon: "cherry",
+  },
+  {
+    no: "03",
+    name: "处理",
+    text: "日晒、水洗与厌氧慢发酵，小罐分批，全程记录在案。",
+    icon: "sun",
+  },
+  {
+    no: "04",
+    name: "杯测",
+    text: "SCA 标准杯测，每一批留样，分数与杯测笔记公开可查。",
+    icon: "cup",
+  },
+];
+
+const badges = [
+  { value: "1,600m", label: "平均种植海拔", detail: "1,480 – 1,720m" },
+  { value: "88.2", label: "本季 SCA 杯测均分", detail: "≥ 80 即精品级" },
+  { value: "26 户", label: "直采合作咖农", detail: "按批次分数结算" },
+];
+---
+
+<html lang="zh-CN" class="ck-page">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>云岭庄园 CLOUDRIDGE ESTATE — 每一杯，都是一座山的风土</title>
+    <meta
+      name="description"
+      content="云岭庄园：云南保山高黎贡山南麓的单一庄园咖啡。全红果手采、小批量处理、SCA 标准杯测，每一批都可溯源。"
+    />
+  </head>
+
+  <body>
+    <main class="ck">
+      <!-- ============ HERO ============ -->
+      <header class="ck-hero" id="top">
+        <img
+          class="ck-hero__img"
+          src="/coffee/hero-terrace.jpg"
+          alt="清晨薄雾中的云岭咖啡梯田，金色晨光穿过山岚"
+          width="1536"
+          height="930"
+        />
+        <div class="ck-hero__scrim" aria-hidden="true"></div>
+
+        <nav class="ck-nav">
+          <a class="ck-nav__brand" href="#top">
+            <span class="ck-nav__cn">云岭庄园</span>
+            <span class="ck-nav__en">Cloudridge Estate</span>
+          </a>
+          <div class="ck-nav__links">
+            <a href="#story">庄园故事</a>
+            <a href="#beans">精选豆单</a>
+            <a href="#trace">风土溯源</a>
+            <a href="#letter">山信订阅</a>
+          </div>
+        </nav>
+
+        <div class="ck-hero__body">
+          <p class="ck-hero__kicker">云南 · 保山 · 高黎贡山南麓 — N25°07′</p>
+          <h1 class="ck-hero__title">每一杯，<br />都是一座山的风土。</h1>
+          <p class="ck-hero__sub">单一庄园直采 · 海拔 1,480–1,720m · SCA 均分 88.2</p>
+          <a class="ck-btn" href="#beans">浏览本季豆单</a>
+        </div>
+      </header>
+
+      <!-- ============ 品牌理念 ============ -->
+      <section class="ck-section" id="story" aria-labelledby="story-title">
+        <div class="ck-wrap ck-story">
+          <div class="ck-story__copy">
+            <p class="ck-eyebrow">庄园哲学 — The Estate</p>
+            <h2 class="ck-h2" id="story-title">慢，是风土的味道。</h2>
+            <p class="ck-p">
+              云岭庄园坐落在高黎贡山南麓的缓坡上。咖啡在遮荫树下慢慢成熟，我们照着山给出的节奏做事：全红果手采、小批量处理，每一批都单独杯测、留样、编号。
+            </p>
+            <p class="ck-p">
+              我们不追产量。与 26 户合作咖农直接交易，按杯测分数而非市场价结算——好风土值得被好好对待，种山的人也是。
+            </p>
+            <dl class="ck-badges">
+              {
+                badges.map((b) => (
+                  <div class="ck-badges__item">
+                    <dt>{b.label}</dt>
+                    <dd>
+                      <strong>{b.value}</strong>
+                      <span>{b.detail}</span>
+                    </dd>
+                  </div>
+                ))
+              }
+            </dl>
+          </div>
+          <figure class="ck-story__figure">
+            <img
+              src="/coffee/hands-cherries.jpg"
+              alt="咖农粗糙的双手捧着刚采摘的鲜红咖啡果"
+              width="1024"
+              height="1392"
+              loading="lazy"
+            />
+            <figcaption>手选红果，当日进厂 — 采收季 · 十一月</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ 精选豆单 ============ -->
+      <section class="ck-section ck-section--tint" id="beans" aria-labelledby="beans-title">
+        <div class="ck-wrap">
+          <div class="ck-section-head">
+            <div>
+              <p class="ck-eyebrow">精选豆单 — Curated Lots</p>
+              <h2 class="ck-h2" id="beans-title">本季批次</h2>
+            </div>
+            <p class="ck-section-note">
+              SCA 杯测 ≥ 80 为精品级 · 87–89 为微批次 · 90 以上为纳米批次。所有批次均为单一庄园、单一地块。
+            </p>
+          </div>
+
+          <div class="ck-beans">
+            {
+              beans.map((b) => (
+                <article class="ck-bean" data-bean={b.id}>
+                  <div class="ck-bean__art" aria-hidden="true">
+                    {b.id === "geisha" && (
+                      <svg viewBox="0 0 120 80" fill="none" role="presentation">
+                        <path d="M62 76 C62 56 60 36 48 14" stroke="#A6633C" stroke-width="1.5" stroke-linecap="round" />
+                        <path d="M52 40 C46 42 41 47 39 52" stroke="#A6633C" stroke-width="1.5" stroke-linecap="round" />
+                        <circle cx="38" cy="60" r="9" fill="#A6633C" fill-opacity="0.14" stroke="#A6633C" stroke-width="1.5" />
+                        <path d="M57 30 C65 33 71 40 73 47" stroke="#A6633C" stroke-width="1.5" stroke-linecap="round" />
+                        <circle cx="74" cy="56" r="9" fill="#A6633C" fill-opacity="0.14" stroke="#A6633C" stroke-width="1.5" />
+                        <path d="M48 14 C42 5 30 4 24 10 C32 15 41 17 48 14 Z" fill="#6B6B47" fill-opacity="0.18" stroke="#6B6B47" stroke-width="1.5" stroke-linejoin="round" />
+                      </svg>
+                    )}
+                    {b.id === "honey" && (
+                      <svg viewBox="0 0 120 80" fill="none" role="presentation">
+                        <path d="M60 6 C56 13 52 17.5 52 22 A8 8 0 0 0 68 22 C68 17.5 64 13 60 6 Z" fill="#C8794B" fill-opacity="0.16" stroke="#C8794B" stroke-width="1.5" stroke-linejoin="round" />
+                        <path d="M46 66 C40 54 48 42 62 42 C76 42 82 52 77 62 C71 73 52 74 46 66 Z" fill="#C8794B" fill-opacity="0.10" stroke="#C8794B" stroke-width="1.5" />
+                        <path d="M60 44 C58 51 59 58 63 64" stroke="#C8794B" stroke-width="1.5" stroke-linecap="round" />
+                        <path d="M30 74 L90 74" stroke="#C8794B" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="1 6" />
+                      </svg>
+                    )}
+                    {b.id === "washed" && (
+                      <svg viewBox="0 0 120 80" fill="none" role="presentation">
+                        <ellipse cx="60" cy="26" rx="15" ry="10.5" transform="rotate(-18 60 26)" fill="#6B6B47" fill-opacity="0.14" stroke="#6B6B47" stroke-width="1.5" />
+                        <path d="M56 17.5 C54 23 55.5 29 60 34.5" stroke="#6B6B47" stroke-width="1.5" stroke-linecap="round" />
+                        <path d="M18 60 C26 54 34 54 42 60 C50 66 58 66 66 60 C74 54 82 54 90 60 C96 64.5 100 65.5 104 63" stroke="#6B6B47" stroke-width="1.5" stroke-linecap="round" />
+                        <path d="M28 70 C36 64 44 64 52 70 C60 76 68 76 76 70 C84 64 92 64 98 68" stroke="#6B6B47" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.55" />
+                      </svg>
+                    )}
+                  </div>
+
+                  <div class="ck-bean__body">
+                    <div class="ck-bean__top">
+                      <span class={`ck-lot ck-lot--${b.lotKind}`}>{b.lot}</span>
+                      <span class="ck-score">
+                        <strong>{b.score}</strong>
+                        <span>SCA 杯测</span>
+                      </span>
+                    </div>
+                    <h3 class="ck-bean__name">{b.name}</h3>
+                    <p class="ck-bean__en">{b.en}</p>
+
+                    <div class="ck-bean__meta">
+                      {b.rows.map(([k, v]) => (
+                        <p class="ck-bean__row">
+                          <span class="ck-bean__k">{k}</span>
+                          <span class="ck-bean__v">{v}</span>
+                        </p>
+                      ))}
+                    </div>
+
+                    <div class="ck-bean__tags">
+                      {b.tags.map((t) => (
+                        <span class="ck-tag">{t}</span>
+                      ))}
+                    </div>
+
+                    <div class="ck-bean__foot">
+                      <div class="ck-price">
+                        <p class="ck-price__row">
+                          <strong>{b.price}</strong>
+                          <span>/ 100g</span>
+                        </p>
+                        <span class="ck-price__note">{b.note}</span>
+                      </div>
+                      <button class="ck-btn-outline" type="button" data-cart>加入购物袋</button>
+                    </div>
+                  </div>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 风土溯源 ============ -->
+      <section class="ck-section ck-section--dark" id="trace" aria-labelledby="trace-title">
+        <div class="ck-wrap">
+          <div class="ck-section-head ck-section-head--stack">
+            <p class="ck-eyebrow">风土溯源 — Traceability</p>
+            <h2 class="ck-h2" id="trace-title">四步，从山到杯。</h2>
+            <p class="ck-section-note ck-section-note--dark">
+              每一袋豆子都带着批次号：地块、处理批次与杯测记录，都能在庄园档案里查到。
+            </p>
+          </div>
+
+          <ol class="ck-steps">
+            {
+              steps.map((s) => (
+                <li class="ck-step">
+                  <span class="ck-step__no">{s.no}</span>
+                  <span class="ck-step__icon" aria-hidden="true">
+                    {s.icon === "sprout" && (
+                      <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M5 20h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                        <path d="M12 20v-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                        <path d="M12 13C12 9 9.3 6.2 4.8 6.2C4.8 10.6 7.5 13 12 13Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                        <path d="M12 11.5C12 8.4 14.2 6 18.6 6C18.6 9.8 16.2 11.5 12 11.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                      </svg>
+                    )}
+                    {s.icon === "cherry" && (
+                      <svg viewBox="0 0 24 24" fill="none">
+                        <circle cx="9" cy="16.5" r="3.1" stroke="currentColor" stroke-width="1.5" />
+                        <circle cx="15.8" cy="14.8" r="3.1" stroke="currentColor" stroke-width="1.5" />
+                        <path d="M9.2 13.4C9.8 9.6 11.3 6.6 14.2 4.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                        <path d="M15.6 11.7C14.9 9 14.4 6.6 14.2 4.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                        <path d="M14.2 4.4C16 2.6 18.8 2.4 20.3 3.4C18.9 5.3 16.4 5.6 14.2 4.4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                      </svg>
+                    )}
+                    {s.icon === "sun" && (
+                      <svg viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5" />
+                        <path d="M12 3v2.4M12 18.6V21M21 12h-2.4M5.4 12H3M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7M18.4 18.4l-1.7-1.7M7.3 7.3L5.6 5.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                      </svg>
+                    )}
+                    {s.icon === "cup" && (
+                      <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M4.5 9.5h11.5v4a5.75 5.75 0 0 1-11.5 0v-4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                        <path d="M16 10.8h1.6a2.45 2.45 0 0 1 0 4.9H15.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                        <path d="M4 20.5h13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                      </svg>
+                    )}
+                  </span>
+                  <h3 class="ck-step__name">{s.name}</h3>
+                  <p class="ck-step__text">{s.text}</p>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============ 山信订阅 ============ -->
+      <section class="ck-section" id="letter" aria-labelledby="letter-title">
+        <div class="ck-wrap ck-letter">
+          <p class="ck-eyebrow">山信 — Letter from the Hill</p>
+          <h2 class="ck-h2" id="letter-title">把山寄给你。</h2>
+          <p class="ck-p">每月一封庄园来信：采收进度、杯测笔记，以及当季微批次的优先购买。</p>
+          <form class="ck-form" id="letter-form" novalidate>
+            <label class="ck-visually-hidden" for="letter-email">邮箱地址</label>
+            <input
+              class="ck-form__input"
+              id="letter-email"
+              type="email"
+              name="email"
+              placeholder="你的邮箱"
+              autocomplete="email"
+              required
+            />
+            <button class="ck-btn" type="submit">订阅山信</button>
+          </form>
+          <p class="ck-form__hint" id="letter-hint">随时退订 · 不寄多余的信。</p>
+        </div>
+      </section>
+
+      <!-- ============ 页脚 ============ -->
+      <footer class="ck-footer">
+        <div class="ck-wrap">
+          <div class="ck-foot-grid">
+            <div class="ck-foot-brand">
+              <p class="ck-foot-cn">云岭庄园</p>
+              <p class="ck-foot-en">Cloudridge Estate</p>
+              <p class="ck-foot-motto">Every cup is the terroir of a mountain.</p>
+            </div>
+            <nav class="ck-foot-col" aria-label="探索">
+              <p class="ck-foot-head">探索</p>
+              <a href="#story">庄园故事</a>
+              <a href="#beans">精选豆单</a>
+              <a href="#trace">风土溯源</a>
+              <a href="#letter">山信订阅</a>
+            </nav>
+            <div class="ck-foot-col" aria-label="联络">
+              <p class="ck-foot-head">联络</p>
+              <span>微信公众号：云岭庄园</span>
+              <span>hello@cloudridge.coffee</span>
+              <span>云南省保山市潞江坝 · 云岭庄园</span>
+            </div>
+          </div>
+          <div class="ck-foot-bottom">
+            <span>© 2026 云岭庄园咖啡 CLOUDRIDGE ESTATE COFFEE · 云南保山</span>
+            <span>本页为独立品牌演示 · 配图由 AI 生成示意</span>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <style is:global>
+      /* ---- tokens ---- */
+      .ck-page {
+        --ck-bg: #f4ede4;
+        --ck-ink: #2b211a;
+        --ck-caramel: #a6633c;
+        --ck-caramel-deep: #8f5232;
+        --ck-terra: #c8794b;
+        --ck-olive: #6b6b47;
+        --ck-card: #fbf7f1;
+        --ck-line: rgba(43, 33, 26, 0.14);
+        --ck-muted: rgba(43, 33, 26, 0.66);
+        --ck-serif: Georgia, "Times New Roman", "Songti SC", "STSong", SimSun, "Noto Serif SC", "Source Han Serif SC", serif;
+        --ck-sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      }
+
+      html.ck-page {
+        scroll-behavior: smooth;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html.ck-page {
+          scroll-behavior: auto;
+        }
+      }
+
+      body {
+        margin: 0;
+        background: var(--ck-bg);
+        color: var(--ck-ink);
+        font-family: var(--ck-sans);
+        font-size: 16px;
+        line-height: 1.75;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      .ck {
+        min-height: 100vh;
+      }
+
+      .ck-wrap {
+        width: min(1180px, calc(100% - 48px));
+        margin-inline: auto;
+      }
+
+      .ck-section {
+        padding-block: clamp(72px, 10vw, 120px);
+        scroll-margin-top: 16px;
+      }
+      .ck-section--tint {
+        background: linear-gradient(180deg, rgba(166, 99, 60, 0.045), rgba(166, 99, 60, 0.045)) var(--ck-bg);
+      }
+      .ck-section--dark {
+        background: var(--ck-ink);
+        color: var(--ck-bg);
+      }
+
+      /* ---- shared type ---- */
+      .ck-eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 0 0 20px;
+        font-size: 0.78rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--ck-caramel);
+      }
+      .ck-eyebrow::before {
+        content: "";
+        width: 28px;
+        height: 1px;
+        background: var(--ck-caramel);
+      }
+
+      .ck-h2 {
+        margin: 0 0 22px;
+        font-family: var(--ck-serif);
+        font-weight: 500;
+        font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+        letter-spacing: 0.05em;
+        line-height: 1.3;
+      }
+
+      .ck-p {
+        margin: 0 0 18px;
+        max-width: 34em;
+        color: var(--ck-muted);
+      }
+
+      /* ---- buttons ---- */
+      .ck-btn {
+        display: inline-block;
+        padding: 13px 30px;
+        background: var(--ck-caramel);
+        color: #fbf7f1;
+        font-size: 0.92rem;
+        letter-spacing: 0.14em;
+        text-decoration: none;
+        border: 1px solid var(--ck-caramel);
+        border-radius: 3px;
+        cursor: pointer;
+        transition: background-color 0.18s ease-out, border-color 0.18s ease-out;
+      }
+      .ck-btn:hover {
+        background: var(--ck-caramel-deep);
+        border-color: var(--ck-caramel-deep);
+      }
+
+      .ck-btn-outline {
+        padding: 10px 20px;
+        background: transparent;
+        color: var(--ck-caramel);
+        font-family: inherit;
+        font-size: 0.86rem;
+        letter-spacing: 0.1em;
+        border: 1px solid rgba(166, 99, 60, 0.55);
+        border-radius: 3px;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 0.18s ease-out, color 0.18s ease-out, border-color 0.18s ease-out;
+      }
+      .ck-btn-outline:hover {
+        background: var(--ck-caramel);
+        border-color: var(--ck-caramel);
+        color: #fbf7f1;
+      }
+
+      :is(a, button, input):focus-visible {
+        outline: 2px solid var(--ck-caramel);
+        outline-offset: 3px;
+      }
+      .ck-section--dark :is(a, button):focus-visible {
+        outline-color: var(--ck-terra);
+      }
+
+      /* ---- hero ---- */
+      .ck-hero {
+        position: relative;
+        height: clamp(600px, 94vh, 900px);
+        display: flex;
+        align-items: flex-end;
+        isolation: isolate;
+        overflow: hidden;
+      }
+      .ck-hero__img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: -2;
+      }
+      .ck-hero__scrim {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(
+          180deg,
+          rgba(43, 33, 26, 0.42) 0%,
+          rgba(43, 33, 26, 0.08) 38%,
+          rgba(43, 33, 26, 0.16) 62%,
+          rgba(43, 33, 26, 0.68) 100%
+        );
+      }
+
+      .ck-nav {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 26px clamp(24px, 5vw, 64px);
+        color: #f4ede4;
+      }
+      .ck-nav__brand {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        color: inherit;
+        text-decoration: none;
+      }
+      .ck-nav__cn {
+        font-family: var(--ck-serif);
+        font-size: 1.3rem;
+        letter-spacing: 0.14em;
+      }
+      .ck-nav__en {
+        font-size: 0.72rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        opacity: 0.82;
+      }
+      .ck-nav__links {
+        display: flex;
+        gap: clamp(18px, 3vw, 36px);
+      }
+      .ck-nav__links a {
+        color: inherit;
+        text-decoration: none;
+        font-size: 0.9rem;
+        letter-spacing: 0.1em;
+        opacity: 0.88;
+        border-bottom: 1px solid transparent;
+        padding-bottom: 3px;
+        transition: opacity 0.18s ease-out, border-color 0.18s ease-out;
+      }
+      .ck-nav__links a:hover {
+        opacity: 1;
+        border-color: rgba(244, 237, 228, 0.65);
+      }
+
+      .ck-hero__body {
+        width: min(1180px, calc(100% - 48px));
+        margin-inline: auto;
+        padding-block: 0 clamp(56px, 9vh, 96px);
+        color: #f7f1e8;
+      }
+      .ck-hero__kicker {
+        margin: 0 0 18px;
+        font-size: 0.8rem;
+        letter-spacing: 0.24em;
+        opacity: 0.85;
+      }
+      .ck-hero__title {
+        margin: 0 0 20px;
+        font-family: var(--ck-serif);
+        font-weight: 500;
+        font-size: clamp(2.5rem, 5.6vw, 4.5rem);
+        line-height: 1.28;
+        letter-spacing: 0.06em;
+      }
+      .ck-hero__sub {
+        margin: 0 0 36px;
+        font-size: 0.98rem;
+        letter-spacing: 0.12em;
+        opacity: 0.88;
+      }
+
+      /* ---- 品牌理念 ---- */
+      .ck-story {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.9fr);
+        gap: clamp(40px, 6vw, 88px);
+        align-items: center;
+      }
+      .ck-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 40px 56px;
+        margin: 44px 0 0;
+      }
+      .ck-badges__item {
+        border-top: 1px solid rgba(43, 33, 26, 0.28);
+        padding-top: 14px;
+        min-width: 150px;
+      }
+      .ck-badges__item dt {
+        order: 2;
+        font-size: 0.8rem;
+        letter-spacing: 0.08em;
+        color: var(--ck-muted);
+      }
+      .ck-badges__item dd {
+        order: 1;
+        margin: 0 0 6px;
+      }
+      .ck-badges__item strong {
+        display: block;
+        font-family: var(--ck-serif);
+        font-weight: 500;
+        font-size: clamp(1.9rem, 2.8vw, 2.4rem);
+        line-height: 1.15;
+      }
+      .ck-badges__item span {
+        display: block;
+        margin-top: 4px;
+        font-size: 0.75rem;
+        letter-spacing: 0.06em;
+        color: var(--ck-muted);
+      }
+      .ck-badges__item {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .ck-story__figure {
+        margin: 0;
+      }
+      .ck-story__figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 6px;
+        box-shadow:
+          0 1px 2px rgba(43, 33, 26, 0.08),
+          0 18px 44px -18px rgba(43, 33, 26, 0.32);
+      }
+      .ck-story__figure figcaption {
+        margin-top: 14px;
+        padding-top: 10px;
+        border-top: 1px solid var(--ck-line);
+        font-size: 0.8rem;
+        letter-spacing: 0.1em;
+        color: var(--ck-muted);
+      }
+
+      /* ---- 豆单 ---- */
+      .ck-section-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 40px;
+        margin-bottom: clamp(40px, 6vw, 64px);
+      }
+      .ck-section-head--stack {
+        display: block;
+      }
+      .ck-section-note {
+        margin: 0;
+        max-width: 340px;
+        font-size: 0.85rem;
+        line-height: 1.7;
+        color: var(--ck-muted);
+      }
+      .ck-section-note--dark {
+        color: rgba(244, 237, 228, 0.66);
+        margin-top: 26px;
+      }
+
+      .ck-beans {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 28px;
+      }
+
+      .ck-bean {
+        display: flex;
+        flex-direction: column;
+        background: var(--ck-card);
+        border: 1px solid rgba(43, 33, 26, 0.08);
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow:
+          0 1px 2px rgba(43, 33, 26, 0.05),
+          0 14px 36px -16px rgba(43, 33, 26, 0.18);
+        transition: transform 0.18s ease-out, box-shadow 0.18s ease-out;
+      }
+      .ck-bean:hover {
+        transform: translateY(-3px);
+        box-shadow:
+          0 2px 4px rgba(43, 33, 26, 0.06),
+          0 20px 44px -16px rgba(43, 33, 26, 0.24);
+      }
+
+      .ck-bean__art {
+        height: 168px;
+        background: #f2e9db;
+        border-bottom: 1px solid rgba(43, 33, 26, 0.07);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .ck-bean__art svg {
+        width: 132px;
+        height: 88px;
+      }
+
+      .ck-bean__body {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        padding: 26px 26px 24px;
+      }
+      .ck-bean__top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 18px;
+      }
+      .ck-lot {
+        font-size: 0.7rem;
+        letter-spacing: 0.14em;
+        padding: 4px 10px;
+        border-radius: 2px;
+        border: 1px solid;
+      }
+      .ck-lot--nano {
+        color: var(--ck-olive);
+        border-color: rgba(107, 107, 71, 0.5);
+      }
+      .ck-lot--micro {
+        color: var(--ck-terra);
+        border-color: rgba(200, 121, 75, 0.5);
+      }
+      .ck-score {
+        text-align: right;
+        line-height: 1.1;
+      }
+      .ck-score strong {
+        display: block;
+        font-family: var(--ck-serif);
+        font-weight: 500;
+        font-size: 1.55rem;
+      }
+      .ck-score span {
+        font-size: 0.68rem;
+        letter-spacing: 0.12em;
+        color: var(--ck-muted);
+      }
+
+      .ck-bean__name {
+        margin: 0 0 6px;
+        font-family: var(--ck-serif);
+        font-weight: 500;
+        font-size: 1.42rem;
+        letter-spacing: 0.06em;
+      }
+      .ck-bean__en {
+        margin: 0 0 18px;
+        font-size: 0.72rem;
+        letter-spacing: 0.18em;
+        color: var(--ck-caramel);
+      }
+
+      .ck-bean__meta {
+        margin-bottom: 18px;
+      }
+      .ck-bean__row {
+        display: flex;
+        gap: 18px;
+        padding: 7px 0;
+        border-bottom: 1px solid rgba(43, 33, 26, 0.09);
+        font-size: 0.88rem;
+        margin: 0;
+      }
+      .ck-bean__row:last-child {
+        border-bottom: 0;
+      }
+      .ck-bean__k {
+        flex: 0 0 3em;
+        color: var(--ck-muted);
+        letter-spacing: 0.2em;
+      }
+      .ck-bean__v {
+        color: var(--ck-ink);
+      }
+
+      .ck-bean__tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 22px;
+      }
+      .ck-tag {
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+        padding: 4px 11px;
+        border: 1px solid rgba(43, 33, 26, 0.26);
+        border-radius: 2px;
+        color: rgba(43, 33, 26, 0.78);
+      }
+
+      .ck-bean__foot {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: auto;
+        padding-top: 16px;
+        border-top: 1px solid rgba(43, 33, 26, 0.1);
+      }
+      .ck-price {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+      }
+      .ck-price__row {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        margin: 0;
+      }
+      .ck-price strong {
+        font-family: var(--ck-serif);
+        font-weight: 500;
+        font-size: 1.6rem;
+      }
+      .ck-price .ck-price__row span {
+        font-size: 0.76rem;
+        letter-spacing: 0.04em;
+        color: var(--ck-muted);
+      }
+      .ck-price__note {
+        font-size: 0.72rem;
+        letter-spacing: 0.06em;
+        color: var(--ck-muted);
+      }
+
+      /* ---- 溯源 ---- */
+      .ck-steps {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 44px;
+      }
+      .ck-step {
+        border-top: 1px solid rgba(244, 237, 228, 0.24);
+        padding-top: 22px;
+      }
+      .ck-step__no {
+        font-family: var(--ck-serif);
+        font-size: 0.95rem;
+        letter-spacing: 0.18em;
+        color: var(--ck-terra);
+      }
+      .ck-step__icon {
+        display: block;
+        margin: 18px 0 14px;
+        color: rgba(244, 237, 228, 0.85);
+      }
+      .ck-step__icon svg {
+        width: 26px;
+        height: 26px;
+      }
+      .ck-step__name {
+        margin: 0 0 10px;
+        font-family: var(--ck-serif);
+        font-weight: 500;
+        font-size: 1.25rem;
+        letter-spacing: 0.1em;
+      }
+      .ck-step__text {
+        margin: 0;
+        font-size: 0.88rem;
+        line-height: 1.8;
+        color: rgba(244, 237, 228, 0.66);
+      }
+
+      /* ---- 山信 ---- */
+      .ck-letter {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .ck-letter .ck-eyebrow::after {
+        content: "";
+        width: 28px;
+        height: 1px;
+        background: var(--ck-caramel);
+      }
+      .ck-letter .ck-p {
+        max-width: 30em;
+      }
+      .ck-form {
+        display: flex;
+        gap: 14px;
+        align-items: stretch;
+        width: min(460px, 100%);
+        margin-top: 14px;
+      }
+      .ck-form__input {
+        flex: 1;
+        min-width: 0;
+        padding: 12px 4px;
+        font: inherit;
+        font-size: 0.95rem;
+        color: var(--ck-ink);
+        background: transparent;
+        border: 0;
+        border-bottom: 1px solid rgba(43, 33, 26, 0.4);
+        border-radius: 0;
+        transition: border-color 0.18s ease-out;
+      }
+      .ck-form__input::placeholder {
+        color: rgba(43, 33, 26, 0.42);
+        letter-spacing: 0.08em;
+      }
+      .ck-form__input:focus {
+        outline: none;
+        border-bottom-color: var(--ck-caramel);
+      }
+      .ck-form__hint {
+        margin: 18px 0 0;
+        font-size: 0.78rem;
+        letter-spacing: 0.1em;
+        color: var(--ck-muted);
+      }
+      .ck-visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      /* ---- 页脚 ---- */
+      .ck-footer {
+        background: var(--ck-ink);
+        color: var(--ck-bg);
+        padding: clamp(56px, 8vw, 88px) 0 36px;
+      }
+      .ck-foot-grid {
+        display: grid;
+        grid-template-columns: 1.4fr 0.8fr 1fr;
+        gap: 48px;
+        padding-bottom: 52px;
+      }
+      .ck-foot-cn {
+        margin: 0 0 6px;
+        font-family: var(--ck-serif);
+        font-size: 1.7rem;
+        letter-spacing: 0.16em;
+      }
+      .ck-foot-en {
+        margin: 0 0 18px;
+        font-size: 0.74rem;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: rgba(244, 237, 228, 0.6);
+      }
+      .ck-foot-motto {
+        margin: 0;
+        font-family: var(--ck-serif);
+        font-style: italic;
+        font-size: 0.98rem;
+        letter-spacing: 0.04em;
+        color: rgba(244, 237, 228, 0.72);
+      }
+      .ck-foot-col {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        font-size: 0.9rem;
+        color: rgba(244, 237, 228, 0.72);
+      }
+      .ck-foot-head {
+        margin: 0 0 8px;
+        font-size: 0.74rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: rgba(244, 237, 228, 0.45);
+      }
+      .ck-foot-col a {
+        color: inherit;
+        text-decoration: none;
+        border-bottom: 1px solid transparent;
+        align-self: flex-start;
+        transition: color 0.18s ease-out, border-color 0.18s ease-out;
+      }
+      .ck-foot-col a:hover {
+        color: #f4ede4;
+        border-color: rgba(244, 237, 228, 0.5);
+      }
+      .ck-foot-bottom {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 10px 24px;
+        padding-top: 24px;
+        border-top: 1px solid rgba(244, 237, 228, 0.16);
+        font-size: 0.78rem;
+        letter-spacing: 0.06em;
+        color: rgba(244, 237, 228, 0.45);
+      }
+
+      /* ---- 响应式 ---- */
+      @media (max-width: 980px) {
+        .ck-story {
+          grid-template-columns: 1fr;
+        }
+        .ck-story__figure {
+          max-width: 520px;
+        }
+        .ck-beans {
+          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+        .ck-steps {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 36px;
+        }
+        .ck-section-head {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .ck-foot-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 720px) {
+        .ck-nav__links {
+          display: none;
+        }
+      }
+      @media (max-width: 620px) {
+        .ck-steps {
+          grid-template-columns: 1fr;
+        }
+        .ck-form {
+          flex-direction: column;
+        }
+        .ck-foot-grid {
+          grid-template-columns: 1fr;
+          gap: 36px;
+        }
+        .ck-badges {
+          gap: 28px 36px;
+        }
+        .ck-bean__foot {
+          flex-wrap: wrap;
+        }
+      }
+    </style>
+
+    <script>
+      // 演示用：山信表单与购物袋按钮的本地反馈，不做任何真实请求
+      const form = document.getElementById("letter-form");
+      const hint = document.getElementById("letter-hint");
+      form?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const input = document.getElementById("letter-email") as HTMLInputElement | null;
+        if (!input?.value || !input.checkValidity()) {
+          if (hint) hint.textContent = "请填写有效的邮箱地址。";
+          input?.focus();
+          return;
+        }
+        if (hint) hint.textContent = "已收到 — 第一封山信会在月初寄出。（演示页面，未发送数据）";
+        if (input) input.value = "";
+      });
+
+      document.querySelectorAll("[data-cart]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          btn.textContent = "已在购物袋";
+        });
+      });
+    </script>
+  </body>
+</html>
