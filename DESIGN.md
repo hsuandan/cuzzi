@@ -6,7 +6,9 @@ Cuzzi（`cuzzi`）的长期视觉方向与交互约束。本文回答「长什�
 
 **本文是方向依据，不是布局模板。** 它约束设计语言的一致性，不要求所有页面使用同一构图。
 
-当前项目状态（2026-10）：Astro 7 + Tailwind CSS v4；设计 token 集中于 `src/styles/global.css` 的 `@theme`；页面为 `src/pages/index.astro` 与 `src/pages/resources.astro`，共享 `src/layouts/BaseLayout.astro`；无独立组件目录；单一浅色主题；站点内容为英文（`lang="en"`）。
+当前项目状态（2026-10）：Astro 7 + Tailwind CSS v4；设计 token 集中于 `src/styles/global.css` 的 `@theme`；页面包括 `index.astro`、`resources.astro`、`about.astro`（2026-10-18 由画布设计稿 737699876372334 定稿）、`project.astro`、`enroute.astro` 与 `coffee.astro`（云岭庄园，独立中文品牌页，视觉语言见 §11 局部例外）；共享 `src/layouts/BaseLayout.astro`；无独立组件目录（`src/components/` 不存在，about/coffee 的复用仅限各页内联 `<style>`）；主站为单一浅色主题，常规页面为英文（`lang="en"`），`enroute.astro` 以 `lang="zh-CN"` 使用主站体系，`coffee.astro` 仍为独立中文视觉例外。
+
+**跨页导航（已统一）：** 主站 masthead 统一为 `Home` / `Project`（原生 `<details>` 下拉）/ `Resources` / `About`；`Coffee Estate` 与 `En Route` 均收在 `Project` 下拉里（含 `All projects → /project`、`Coffee Estate → /coffee` 与 `En Route → /enroute`），当前页 `aria-current="page"` + `text-signal-blue` 高亮；`/project` 落地页列出两项项目。footer 仍仅链往 dansalways.top，不链站内项目页（见 §11.y）。
 
 ## 1. 核心设计定位【已实现】
 
@@ -17,6 +19,10 @@ Cuzzi（`cuzzi`）的长期视觉方向与交互约束。本文回答「长什�
 - **编辑式设计**（信息组织）：非对称平衡、微型标签（eyebrow）、编号（01 / 02 / 0N）、右对齐的边界说明、大标题与紧凑小字的节奏对比。
 
 三条边界：不为风格牺牲可读性与内容层级；不做典型 SaaS 仪表盘、通用作品集模板；不做处处粗黑边框的粗野主义模板。
+
+### 1.1 产品愿景【目标】
+
+cuzzi 是一处逐渐成形的个人站点，当前仍「still finding its shape」。长期目标是成为可托付多种内容形态的成熟网站——除现有文本 / 链接 / 实验页外，未来可能承载**照片、视频、文档**等。这意味着设计系统需为多媒体内容（图库、视频载体、文档 / 下载呈现）预留演进空间，而非仅服务于纯排版页面。各项目页（如 `coffee.astro`）是站点的一部分，可暂时以不同视觉语言存在，待站点进入成熟化阶段再统一评估体系与组件复用。
 
 ## 2. 色彩规范
 
@@ -94,9 +100,9 @@ Cuzzi（`cuzzi`）的长期视觉方向与交互约束。本文回答「长什�
 
 醒目大标题使用粗体与紧凑排版，但以实际系统字体渲染效果为准微调字距，不依赖特定字体才能成立。
 
-### 3.3 中文与大小写【目标】
+### 3.3 中文与大小写【已实现】
 
-当前内容为英文。引入中文内容时：中文**不套用** `uppercase` 与 −0.06em 以下的负字距（中文负字距上限约 −0.02em）；正文字号不低于 0.9rem；不引入外部中文字体，回退由系统字体栈自然承担（PingFang SC / Microsoft YaHei 等）。中英混排的对齐与字距需实际验证后再固化为本节规则。
+`/enroute` 以 `lang="zh-CN"` 落地主站体系中的中文内容：中文不套用 `uppercase`，负字距不紧于 −0.02em；正文不小于 0.9rem、行高不低于 1.45；不引入外部中文字体，回退由系统字体栈自然承担（PingFang SC / Microsoft YaHei 等）。英文微标签可按主站规则使用大写。`coffee.astro` 仍按 §11 采用独立中文视觉语言。
 
 ## 4. 网格与版面构成【已实现】
 
@@ -106,7 +112,7 @@ Cuzzi（`cuzzi`）的长期视觉方向与交互约束。本文回答「长什�
 - **图注与编号秩序**：几何插画以 `figure` 呈现——3px 边框面板 + 面板下方图注行（`Fig. 01` 蓝色微标签 + 说明，ink 文字）。页面编号按出现顺序：插画为 01（幽灵数字 + 图注），note-band 为 02（红色实体编号）；条目编号 `0{index+1}` 随数据增长。
 - **非对称与节奏**：正文块有意偏移（hero__aside 左缩进 `clamp(0.8rem,7vw,8rem)`；resources-intro 说明左缩进 `clamp(1rem,13vw,13rem)`；elsewhere 与 resource-boundary 右对齐）。模块尺寸、跨列与留白不必对称。
 - **局部破格**：允许元素越出容器（playground 蓝三角 `right:-2%; bottom:-8%`），但必须有明确视觉目的且不引起横向溢出。
-- **断点**：430 / 520 / 650 / 760px（max-width 覆盖式媒体查询，网格重排规则保留在 CSS 中——与 AGENTS.md「非标准断点可留在 CSS」一致）。重排策略：760px hero 单列、callout 单列；650px 条目变两列；520px 页脚单列；430px 巨型标题再降档。新页面的移动端是**重新安排网格与信息顺序**，不是等比缩小桌面构图。
+- **断点**：430 / 520 / 650 / 760px（max-width 覆盖式媒体查询，网格重排规则保留在 CSS 中——与 AGENTS.md「非标准断点可留在 CSS」一致）。重排策略：760px hero 单列、callout 单列；650px 条目变两列；520px 页脚单列；430px 巨型标题再降档。新页面的移动端是**重新安排网格与信息顺序**，不是等比缩小桌面构图。`coffee.astro` 采用独立断点 980 / 720 / 620px，属 §11 例外，不并入主站断点体系。
 
 ## 5. 新粗野主义元素的使用边界
 
@@ -123,19 +129,21 @@ Cuzzi（`cuzzi`）的长期视觉方向与交互约束。本文回答「长什�
 
 ### 已实现
 
-- **页头 masthead**：左侧 brand（红点 + `cuzzi / 0.1`），右侧链接或状态语；下缘 3px 结构线；uppercase 0.76rem；链接 hover 变蓝。
+- **页头 masthead**：左侧 brand（红点 + `cuzzi / 0.1`），右侧 `nav`（`Home` / `Project` / `Resources` / `About`）；下缘 3px 结构线；uppercase 0.76rem；链接 hover 变蓝，当前页 `aria-current="page"` + `text-signal-blue` 高亮。`Project` 为原生 `<details>` 下拉（`.nav-dropdown`，`summary` + `.nav-dropdown__menu`），内含 `All projects → /project`、`Coffee Estate → /coffee` 与 `En Route → /enroute`，键盘可达、无 JS。各页结构一致（见第 9 行现状段）。
 - **页脚 site-footer**：上缘 3px 结构线；左侧版本语、右侧外链；hover 变红；≤520px 转单列。
 - **文本链接**：继承文字色 + 下划线（0.1em / 0.16em）；elsewhere 大链接带 3px 下划线并随 hover 同步变色；条目动作链接带 1px 下划线；hover 变蓝（页头、elsewhere）或变红（页脚、条目内）；蓝色容器内 hover 变黄。链接语义完整（外链带 `rel="external"`）。
 - **强调型入口**：`resources-callout`（黄底 + 3px 边框 + 巨型标题 + 硬阴影 + hover 位移与箭头微动），是页面视觉焦点，每页至多一个。
-- **内容条目**：`resource-item`（3px 边框的行式条目：编号 + meta 微标签 + 标题 + 右侧动作链接；蓝色反白变体表示选中/特殊态）。
+- **内容条目**：`resource-item`（3px 边框的行式条目：编号 + meta 微标签 + 标题 + 右侧动作链接；蓝色反白变体表示选中/特殊态）。`about.astro` 复用同一模式为 `page-item`（带 `page-item--blue bg-signal-blue` 变体表示特殊页，如 Coffee Estate），编号随数据 `0{index+1}` 增长。
 - **分隔与符号**：eyebrow 微标签、条目编号、`↗`（外链动作）、`→`（页脚指向）、`✳`（边界/警示说明）。
-- **媒体容器**：playground（3px 边框面板 + 方格底纹 + 几何形状 + 描边线；图注位于面板下方的图注行，ink 文字，不再使用反白覆盖）。
+- **about 页专属结构**：巨型标题带红色句号装饰（`about-hero__period`，纯装饰 `aria-hidden`）、编号小节（红色 `0N` + uppercase eyebrow + 留白节奏）、`Now` 行（弱分隔线分隔的 label/text 行）、`Colophon` 区（技术栈与色彩声明）；辅助类 `visually-hidden`（`.visually-hidden`，键盘/screen-reader 可达，视觉隐藏）。
+- **媒体容器**：playground（3px 边框面板 + 方格底纹 + 几何形状 + 描边线；图注位于面板下方的图注行，ink 文字，不再使用反白覆盖）；`about-figure` 复用同一面板语言。
 - **交互状态**：hover（色彩/位移，见 §7）；`:focus-visible` 全局 3px blue outline、offset 4px；所有装饰元素 `aria-hidden`，区块有 `aria-labelledby`。
 
-### 未实现【目标】
+### 未实现【目标】— 仅限主站（index / resources / about）
 
-- **表单与输入控件**：当前站点无表单。引入时先定义输入控件的边框语言（建议沿用 3px ink 边框 + blue focus 态）及 error（红 + 图标/文字，不只靠颜色）、disabled 态，再写代码。
-- **图库模块、按钮体系**：当前以链接代替按钮；需要真正的 `<button>` 时沿用条目动作链接的样式约定（uppercase + 粗体 + hover 变色）。
+- **表单与输入控件**：主站三个页面当前无表单。引入时先定义输入控件的边框语言（建议沿用 3px ink 边框 + blue focus 态）及 error（红 + 图标/文字，不只靠颜色）、disabled 态，再写代码。`coffee.astro` 例外页已自带一套表单/输入/按钮（`.ck-form` / `.ck-form__input` / `.ck-btn` / `.ck-btn-outline`，含前端校验），但不接入主站 token，不反向套用于主站。
+- **图库模块**：主站暂无图库。产品愿景中未来会承载照片 / 视频 / 文档等多媒体内容（§1.1），届时需定义图库 / 媒体容器与文档呈现规范——待项目进入成熟化阶段再设计，现阶段不预设方案。
+- **按钮体系**：主站以链接代替按钮；需要真正的 `<button>` 时沿用条目动作链接的样式约定（uppercase + 粗体 + hover 变色）。`coffee.astro` 例外页以 `.ck-btn` / `.ck-btn-outline` 实现按钮，不并入主站。
 
 通用组件保持一致；允许个别页面因内容意义采用不同构图（resources 页的巨型红色 h1 即是）。
 
@@ -159,9 +167,9 @@ Cuzzi（`cuzzi`）的长期视觉方向与交互约束。本文回答「长什�
 
 ## 9. 响应式与可访问性
 
-**已实现：** 视口重排见 §4（各断点重新安排网格列与信息顺序，非等比缩放）；`body { min-width: 320px }`；全局 `:focus-visible` 描边；skip link（`.skip-link` → `#main`，键盘聚焦时从顶部滑入，黄底 3px 边框）；`prefers-reduced-motion` 降级；装饰元素 `aria-hidden`、区块 `aria-labelledby`；黄色/蓝色容器与反白文字组合对比度达标（§2.3）。
+**已实现：** 视口重排见 §4（各断点重新安排网格列与信息顺序，非等比缩放）；`body { min-width: 320px }`；主站全局 `:focus-visible` 描边（3px blue、offset 4px）；skip link（`.skip-link` → `#main`，键盘聚焦时从顶部滑入，黄底 3px 边框）；`prefers-reduced-motion` 降级；装饰元素 `aria-hidden`、区块 `aria-labelledby`；黄色/蓝色容器与反白文字组合对比度达标（§2.3）。
 
-**已知缺口【目标】：** 无表单与触控目标规范；中文排版未验证。
+**已知缺口【目标】：** 主站无表单与触控目标规范。§3.3 已由 `/enroute` 的中文内容验证；`coffee.astro` 仍为 §11 例外，使用独立衬线体系。`coffee.astro` 焦点描边为 2px 焦糖色（与主站 3px 蓝不一致，属 §11 例外），其表单/按钮的 error 当前仅以文字提示、未引入图标符号。
 
 **规则：** 触控目标不小于 44×44px【目标，引入更多交互后落实】；错误/选中/重要状态不得只靠颜色传达（需符号或文字并行）；禁止固定高度导致内容裁切；`body { overflow-x: hidden }` 是兜底而非许可——任何元素不得实际产生横向溢出。
 
@@ -186,3 +194,16 @@ Cuzzi（`cuzzi`）的长期视觉方向与交互约束。本文回答「长什�
 - 以下全局变更必须同步更新本文：调整 `@theme` token（同步 §2）、修改字体栈（同步 §3.1）、新增断点（同步 §4）、改变动效参数（同步 §7）、引入暗色主题、表单体系或图库模块（升级 §6 对应条目）。
 - 不为「文档完整」而一次性重构 CSS 系统；重构仅在实现层混乱实际阻碍新功能时进行。
 - 实现某条【目标】后，将其改标为【已实现】并注明实现位置；删除已失效规则而不是留着不管。
+
+### 11.x 云岭庄园（`coffee.astro`）— 实验性项目页（务实隔离）
+
+`coffee.astro` 是 cuzzi 诸多项目页中的一页，定位为「做着玩」的实验：于 2026-10-18 与 hsuandan 确认落地（页面头注释已声明），用于探索一套与主站不同的中文长叙事视觉。它**是站点的一部分，不是孤立品牌，也不构成主站方向**——更直白地说，它是主站可以通过导航 / 链接「通向」的其中一个项目页，保持各自独立的视觉、互不要求一致即可。
+
+- **务实的隔离，而非原则性排除**：当前不使用 `global.css` 的 `@theme` token、不继承 Arial 字体栈、不带 `masthead` / `site-footer`、不进入 `BaseLayout`（自含 `<html lang="zh-CN">`），样式全部页内 `<style is:global>` 维护，token 以 `--ck-*`、类以 `.ck-` 前缀命名空间隔离。这样隔离是为了让实验能快速改动、不污染主站，**不是**为了把它永远挡在系统之外。
+- **独立设计语言**：暖棕 + 衬线（Georgia / Songti SC 回退）+ 柔和投影；内容为中文品牌叙事（庄园故事、豆单、风土溯源、山信订阅）。与主站「Bauhaus × Neo-Brutalism × Editorial」主轴并存，互不要求一致。
+- **与主站的边界**：作为主站 `about.astro` 列出的「Coffee Estate」页面存在，但页脚与首页 `elsewhere` 尚未显式互链（见 §11.y 跨页导航现状）。
+- **未来演进**：cuzzi 长期方向是成为可承载照片、视频、文档等内容的成熟网站（见 §1.1 产品愿景）。届时各项目页（含本页）是否共享组件与视觉体系，再统一评估——现阶段不预设结论，保持隔离即可。
+
+### 11.y 跨页导航与入口
+
+各页 masthead 已统一为 `Home` / `Project`（下拉）/ `Resources` / `About`，`Coffee Estate` 收进 `Project` 的原生 `<details>` 下拉（含 `All projects → /project` 与 `Coffee Estate → /coffee`），并新建 `/project` 落地页（项目列表，复用 `page-item` 视觉）——实现了主站对 `coffee.astro` 的「通向」（见 §6、第 9 行现状段）。**仍待演进**：footer 当前仅链往 dansalways.top，未显式链 `coffee.astro`；若要让 footer 也「通向」项目页，再单独处理（同样不擅自改动 `.site-footer` 现有职责，见 AGENTS.md）。
