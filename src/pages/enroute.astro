@@ -1,0 +1,218 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+type EnrouteTitle = {
+  text: string;
+  lang?: 'zh' | 'en';
+  quoted?: boolean;
+};
+
+const comparableDate = (date: string) => {
+  const [year, month = '01', day = '01'] = date.split('-');
+  return `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;
+};
+const displayTitle = (title: EnrouteTitle) => {
+  const text = title.text.trim().replace(/^(?:《)+/u, '').replace(/(?:》)+$/u, '');
+  return title.lang === 'en' || title.quoted === false ? text : `《${text}》`;
+};
+const signposts = (await getCollection('enroute', ({ data }) => data.visibility === 'public'))
+  .map((signpost) => {
+    const encounters = [...signpost.data.encounters]
+      .sort((a, b) => comparableDate(a.date).localeCompare(comparableDate(b.date))
+        || (a.legacySource ?? '').localeCompare(b.legacySource ?? ''));
+    return {
+      ...signpost,
+      encounters,
+      latestDate: encounters[encounters.length - 1]?.date ?? '0000',
+    };
+  })
+  .sort((a, b) => comparableDate(b.latestDate).localeCompare(comparableDate(a.latestDate))
+    || (a.data.titles[0]?.text ?? '').localeCompare(b.data.titles[0]?.text ?? '')
+    || a.id.localeCompare(b.id));
+const yearGroups = signposts.reduce((groups, signpost) => {
+  const year = signpost.latestDate.slice(0, 4);
+  const group = groups.get(year) ?? [];
+  group.push(signpost);
+  groups.set(year, group);
+  return groups;
+}, new Map<string, typeof signposts>());
+const encounterCount = signposts.reduce((total, signpost) => total + signpost.encounters.length, 0);
+---
+<BaseLayout
+  title="En Route — 途中标本室 | cuzzi"
+  description="沿途读物与阅读时刻，按书目串起每一次照面。"
+  lang="zh-CN"
+>
+  <main class="site-shell enroute-page" id="main">
+    <header class="masthead">
+      <a class="masthead__mark" href="/" aria-label="cuzzi home"><span class="masthead__dot" aria-hidden="true"></span><span>cuzzi / 0.1</span></a>
+      <nav class="masthead__aux" aria-label="Site">
+        <a class="masthead__link" href="/">Home</a>
+        <details class="nav-dropdown">
+          <summary class="text-signal-blue">Project</summary>
+          <ul class="nav-dropdown__menu">
+            <li><a href="/project">All projects</a></li>
+            <li><a href="/coffee">Coffee Estate</a></li>
+            <li><a href="/enroute" class="text-signal-blue" aria-current="page">En Route</a></li>
+          </ul>
+        </details>
+        <a class="masthead__link" href="/resources">Resources</a>
+        <a class="masthead__link" href="/about">About</a>
+      </nav>
+    </header>
+
+    <section class="enroute-hero" aria-labelledby="enroute-title">
+      <div class="enroute-hero__copy">
+        <p class="enroute-eyebrow">EN ROUTE / READING ARCHIVE</p>
+        <h1 id="enroute-title">途中</h1>
+        <p class="enroute-hero__subtitle">现场阅读与社会观察标本室</p>
+        <p class="enroute-hero__description">
+          沿途读物与阅读时刻，按书目串起每一次照面。
+        </p>
+      </div>
+
+      <figure class="enroute-figure">
+        <div class="enroute-figure__panel" aria-hidden="true">
+          <span class="enroute-figure__ghost">01</span>
+          <span class="enroute-figure__circle"></span>
+          <span class="enroute-figure__square"></span>
+          <span class="enroute-figure__triangle"></span>
+          <span class="enroute-figure__rule"></span>
+        </div>
+        <figcaption class="enroute-figure__caption">
+          <span>Fig. 01</span>
+          <span>以读物为标志，沿时间回看</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="enroute-archive" aria-labelledby="archive-title">
+      <header class="enroute-archive__heading">
+        <div>
+          <p class="enroute-eyebrow" id="archive-title">READING ARCHIVE</p>
+          <p class="enroute-archive__count">{signposts.length} 个读物标志 · {encounterCount} 次照面</p>
+        </div>
+        <p class="enroute-archive__intro">同一读物的几次照面按时间先后展开；书目归入最近一次出现的年份。</p>
+      </header>
+
+      {signposts.length > 0 ? (
+        <div class="enroute-years">
+          {[...yearGroups.entries()].map(([year, yearSignposts]) => {
+            const yearEncounters = yearSignposts.reduce((total, signpost) => total + signpost.encounters.length, 0);
+
+            return (
+              <section class="enroute-year" aria-labelledby={`year-${year}`}>
+                <header class="enroute-year__heading">
+                  <h2 id={`year-${year}`}>{year}</h2>
+                  <span>{yearSignposts.length} 项读物 · {yearEncounters} 次照面</span>
+                </header>
+                <ol class="enroute-signposts">
+                  {yearSignposts.map((signpost) => (
+                    <li>
+                      <article class="enroute-signpost" aria-labelledby={`signpost-${signpost.id}`}>
+                        <h3 class="enroute-signpost__title" id={`signpost-${signpost.id}`}>
+                          {signpost.data.titles.map((title, index) => (
+                            <span class="enroute-signpost__title-part">
+                              {index > 0 && <span aria-hidden="true">；</span>}
+                              {title.lang === 'en'
+                                ? <em lang="en">{displayTitle(title)}</em>
+                                : displayTitle(title)}
+                            </span>
+                          ))}
+                        </h3>
+                        <ol class="enroute-encounters" aria-label="照面记录">
+                          {signpost.encounters.map((encounter) => (
+                            <li class="enroute-encounter">
+                              <div class="enroute-encounter__meta">
+                                <time datetime={encounter.date}>{encounter.date}</time>
+                                {encounter.place && <span>{encounter.place}</span>}
+                              </div>
+                              <p class="enroute-encounter__text">{encounter.text}</p>
+                            </li>
+                          ))}
+                        </ol>
+                      </article>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            );
+          })}
+        </div>
+      ) : (
+        <p class="enroute-empty">这里还没有收录读物。</p>
+      )}
+    </section>
+
+    <footer class="site-footer"><span>cuzzi / en route</span><a href="https://dansalways.top" rel="external">Elsewhere → dansalways</a></footer>
+  </main>
+
+  <style>
+    .enroute-page { padding-top: 1.2rem; }
+    .enroute-page h1,
+    .enroute-page h2,
+    .enroute-page h3,
+    .enroute-page p { overflow-wrap: anywhere; }
+    .enroute-eyebrow { margin: 0; color: var(--color-signal-blue); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; line-height: 1.3; text-transform: uppercase; }
+    .enroute-hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(15rem, 0.9fr); gap: clamp(2rem, 7vw, 7rem); align-items: end; padding: clamp(3rem, 7vw, 6.5rem) 0 clamp(2.5rem, 5vw, 4.5rem); border-bottom: 3px solid var(--color-ink); }
+    .enroute-hero__copy { min-width: 0; }
+    .enroute-hero h1 { margin: 0.8rem 0 0; font-size: clamp(4.5rem, 10vw, 8rem); font-weight: 900; letter-spacing: -0.02em; line-height: 0.95; }
+    .enroute-hero__subtitle { margin: 0.8rem 0 0; font-size: clamp(1.15rem, 2.2vw, 1.45rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.45; }
+    .enroute-hero__description { max-width: 35rem; margin: 0.75rem 0 0; font-size: 1rem; font-weight: 500; line-height: 1.6; }
+
+    .enroute-figure { min-width: 0; margin: 0; }
+    .enroute-figure__panel { position: relative; min-height: 15rem; overflow: hidden; border: 3px solid var(--color-ink); background-color: var(--color-panel); background-image: linear-gradient(rgb(18 18 18 / 8%) 1px, transparent 1px), linear-gradient(90deg, rgb(18 18 18 / 8%) 1px, transparent 1px); background-size: 2.5rem 2.5rem; }
+    .enroute-figure__ghost { position: absolute; right: 0.3rem; bottom: -1.6rem; color: rgb(18 18 18 / 11%); font-size: clamp(8rem, 17vw, 14rem); font-weight: 900; letter-spacing: -0.11em; line-height: 0.8; }
+    .enroute-figure__circle { position: absolute; top: 16%; left: 18%; width: clamp(4.5rem, 8vw, 7rem); aspect-ratio: 1; border-radius: 50%; background: var(--color-signal-red); }
+    .enroute-figure__square { position: absolute; top: 27%; right: 16%; width: clamp(3.2rem, 5.5vw, 4.6rem); aspect-ratio: 1; background: var(--color-signal-yellow); }
+    .enroute-figure__triangle { position: absolute; right: 17%; bottom: 14%; width: clamp(4rem, 7vw, 5.5rem); aspect-ratio: 1; background: var(--color-signal-blue); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+    .enroute-figure__rule { position: absolute; left: 13%; bottom: 21%; width: 35%; height: 4px; background: var(--color-ink); transform: rotate(-35deg); transform-origin: left center; }
+    .enroute-figure__caption { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: baseline; padding-top: 0.6rem; font-size: 0.9rem; line-height: 1.45; }
+    .enroute-figure__caption > span:first-child { color: var(--color-signal-blue); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; }
+
+    .enroute-archive { padding-top: clamp(2.5rem, 5vw, 4rem); }
+    .enroute-archive__heading { display: flex; justify-content: space-between; gap: 1rem 2rem; align-items: end; margin-bottom: 1.5rem; }
+    .enroute-archive__count { margin: 0.5rem 0 0; font-size: 0.98rem; font-weight: 700; line-height: 1.5; }
+    .enroute-archive__intro { max-width: 28rem; margin: 0; font-size: 0.95rem; line-height: 1.55; text-align: right; }
+    .enroute-year { margin-top: 1.8rem; }
+    .enroute-year__heading { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; padding: 0.65rem 0 0.55rem; border-top: 3px solid var(--color-ink); }
+    .enroute-year__heading h2 { margin: 0; font-size: clamp(1.8rem, 3.2vw, 2.4rem); font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; line-height: 1; }
+    .enroute-year__heading > span { font-size: 0.9rem; font-variant-numeric: tabular-nums; line-height: 1.45; }
+    .enroute-signposts,
+    .enroute-encounters { margin: 0; padding: 0; list-style: none; }
+    .enroute-signpost { padding: 0.9rem 0 1rem; border-bottom: 1px solid rgb(18 18 18 / 14%); }
+    .enroute-signpost__title { margin: 0; color: var(--color-ink); font-size: clamp(1.2rem, 1.65vw, 1.35rem); font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; }
+    .enroute-signpost__title em { font-weight: 700; }
+    .enroute-encounters { margin: 0.55rem 0 0 clamp(1rem, 2.6vw, 2.4rem); }
+    .enroute-encounter { display: grid; grid-template-columns: minmax(6.2rem, 7.6rem) minmax(0, 1fr); gap: 0.85rem; align-items: start; }
+    .enroute-encounter + .enroute-encounter { margin-top: 0.75rem; }
+    .enroute-encounter__meta { display: grid; gap: 0.15rem; min-width: 0; color: rgb(18 18 18 / 72%); font-size: 0.9rem; font-variant-numeric: tabular-nums; line-height: 1.45; }
+    .enroute-encounter__meta time { white-space: nowrap; }
+    .enroute-encounter__meta span { overflow-wrap: anywhere; }
+    .enroute-encounter__text { min-width: 0; margin: 0; font-size: 1.04rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .enroute-empty { margin: 0; padding: 1rem 0; border-top: 3px solid var(--color-ink); font-size: 1rem; line-height: 1.55; }
+
+    @media (max-width: 760px) {
+      .enroute-hero { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+      .enroute-figure__panel { min-height: 13rem; }
+    }
+    @media (max-width: 520px) {
+      .enroute-archive__heading { display: grid; }
+      .enroute-archive__intro { max-width: 100%; text-align: left; }
+      .enroute-encounter__text { font-size: 1rem; }
+    }
+    @media (max-width: 480px) {
+      .enroute-years { padding-inline-end: 0.5rem; }
+      .enroute-encounter { grid-template-columns: minmax(0, 1fr); gap: 0.3rem; }
+      .enroute-encounter__meta { display: flex; flex-wrap: wrap; gap: 0.1rem 0.4rem; align-items: baseline; }
+      .enroute-encounter__meta span::before { content: "·"; margin-right: 0.4rem; }
+      .enroute-encounter__text { font-size: 0.94rem; line-height: 1.6; }
+    }
+    @media (max-width: 430px) {
+      .enroute-page .masthead { flex-wrap: wrap; }
+      .enroute-page .masthead__aux { flex: 1 1 100%; flex-wrap: wrap; gap: 0.55rem 0.75rem; width: 100%; }
+      .enroute-hero h1 { font-size: clamp(4rem, 20vw, 5.5rem); }
+    }
+  </style>
+</BaseLayout>
